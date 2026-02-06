@@ -1,18 +1,14 @@
+# Ignore build output
+target/
+out/
+
 # IntelliJ
 .idea/
 *.iml
 
-# VS Code
-.vscode/
+# Logs
+*.log
 
-# Maven build
-target/
-
-# Compiled files
-*.class
-
-# OS
+# OS files
 .DS_Store
-
-# Env
-.env
+Thumbs.db

@@ -1,9 +1,10 @@
 package org.example;
 
 public enum LengthUnit {
-
-    FEET(12.0),     // 1 foot = 12 inches
-    INCHES(1.0);    // base unit
+    INCHES(1.0),
+    FEET(12.0),
+    YARDS(36.0),
+    CENTIMETERS(0.393701);
 
     private final double conversionFactor;
 
