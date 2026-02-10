@@ -25,14 +25,8 @@ public class Length {
         return value * unit.getConversionFactor();
     }
 
-    // -------------------- UC5 ADDITIONS START --------------------
+    // -------------------- UC5 (already added in previous step) --------------------
 
-    /**
-     * UC5: Convert a numeric value from sourceUnit to targetUnit using the base unit (inches).
-     * Steps:
-     *  1) valueInInches = value * sourceUnit.getConversionFactor()
-     *  2) targetValue   = valueInInches / targetUnit.getConversionFactor()
-     */
     public static double convert(double value, LengthUnit sourceUnit, LengthUnit targetUnit) {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
             throw new IllegalArgumentException("Value must be a finite number");
@@ -44,10 +38,6 @@ public class Length {
         return valueInInches / targetUnit.getConversionFactor();
     }
 
-    /**
-     * UC5: Convert this Length instance to the target unit and return a NEW Length.
-     * Preserves immutability.
-     */
     public Length convertTo(LengthUnit targetUnit) {
         if (targetUnit == null) {
             throw new IllegalArgumentException("Target unit cannot be null");
@@ -56,16 +46,28 @@ public class Length {
         return new Length(convertedValue, targetUnit);
     }
 
+    // -------------------- UC6 ADDITIONS START --------------------
+
+    /**
+     * UC6: Add another Length to this one.
+     * - Sums in base (inches)
+     * - Returns result in THIS instance's unit (unit of first operand)
+     * - Preserves immutability by returning a new Length
+     */
+    public Length add(Length that) {
+        if (that == null) {
+            throw new IllegalArgumentException("Second operand (that) cannot be null");
+        }
+        double sumInInches = this.toInches() + that.toInches();
+        double sumInThisUnit = sumInInches / this.unit.getConversionFactor();
+        return new Length(sumInThisUnit, this.unit);
+    }
+
+    // -------------------- UC6 ADDITIONS END --------------------
+
     // Helpful for tests/UI
-    public double getValue() {
-        return value;
-    }
-
-    public LengthUnit getUnit() {
-        return unit;
-    }
-
-    // -------------------- UC5 ADDITIONS END --------------------
+    public double getValue() { return value; }
+    public LengthUnit getUnit() { return unit; }
 
     @Override
     public boolean equals(Object obj) {
@@ -79,5 +81,10 @@ public class Length {
     @Override
     public int hashCode() {
         return Objects.hash(Math.round(toInches() / EPSILON));
+    }
+
+    @Override
+    public String toString() {
+        return "Length{value=" + value + ", unit=" + unit + '}';
     }
 }

@@ -4,7 +4,7 @@ public enum LengthUnit {
     INCHES(1.0),
     FEET(12.0),
     YARDS(36.0),
-    CENTIMETERS(0.393701);
+    CENTIMETERS(0.393701); // Optional: use 0.3937007874015748 for higher precision
 
     private final double conversionFactor;
 

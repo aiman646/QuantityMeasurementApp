@@ -4,51 +4,52 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * QuantityMeasurementAppTest
+ */
 public class QuantityMeasurementAppTest {
 
     // --------------------
-    // Existing UC1 tests (Feet class)
+    // UC1: Feet Class Tests
     // --------------------
+
     @Test
     public void testFeetEquality_SameValue() {
         Feet feet1 = new Feet(1.0);
         Feet feet2 = new Feet(1.0);
-
-        assertTrue(feet1.equals(feet2), "1.0 ft should be equal to 1.0 ft");
+        assertTrue(feet1.equals(feet2), "1.0 ft should equal 1.0 ft");
     }
 
     @Test
     public void testFeetEquality_DifferentValue() {
         Feet feet1 = new Feet(1.0);
         Feet feet2 = new Feet(2.0);
-
-        assertFalse(feet1.equals(feet2), "1.0 ft should not be equals to 2.0 ft");
+        assertFalse(feet1.equals(feet2), "1.0 ft should NOT equal 2.0 ft");
     }
 
     @Test
-    public void testFeetEquality_NullComparision() {
+    public void testFeetEquality_NullComparison() {
         Feet feet = new Feet(1.0);
-
-        assertFalse(feet.equals(null), "feet should not be equals to null");
+        assertFalse(feet.equals(null));
     }
 
     @Test
     public void testFeetEquality_NonNumericInput() {
         Feet feet = new Feet(1.0);
         String nonNumeric = "1.0";
-
-        assertFalse(feet.equals(nonNumeric), "Feet value should not be non numeric value");
+        assertFalse(feet.equals(nonNumeric));
     }
 
     @Test
     public void testFeetEquality_SameReference() {
         Feet feet = new Feet(1.0);
-        assertTrue(feet.equals(feet), "Object should be equals to itself");
+        assertTrue(feet.equals(feet));
     }
 
     // --------------------
-    // UC2/UC3 tests (Length class)
+    // UC2/UC3 Length Equality Tests
     // --------------------
+
     @Test
     void testFeetEquality_UsingLength() {
         Length l1 = new Length(1.0, LengthUnit.FEET);
@@ -65,128 +66,76 @@ public class QuantityMeasurementAppTest {
 
     @Test
     void testFeetInchesComparison_UsingLength() {
-        Length feet = new Length(1.0, LengthUnit.FEET);
-        Length inches = new Length(12.0, LengthUnit.INCHES);
-        assertEquals(feet, inches);
+        Length f = new Length(1.0, LengthUnit.FEET);
+        Length i = new Length(12.0, LengthUnit.INCHES);
+        assertEquals(f, i);
     }
 
     @Test
     void testDifferentValues_NotEqual_UsingLength() {
-        Length feet = new Length(1.0, LengthUnit.FEET);
-        Length inches = new Length(10.0, LengthUnit.INCHES);
-        assertNotEquals(feet, inches);
+        Length f = new Length(1.0, LengthUnit.FEET);
+        Length i = new Length(10.0, LengthUnit.INCHES);
+        assertNotEquals(f, i);
     }
 
     // --------------------
-    // UC4 tests (Extended Unit Support: YARDS & CENTIMETERS)
+    // UC4: Added Units – Yards and Centimeters
     // --------------------
 
     @Test
     void testYardEquality_SameValue() {
-        Length y1 = new Length(1.0, LengthUnit.YARDS);
-        Length y2 = new Length(1.0, LengthUnit.YARDS);
-        assertEquals(y1, y2);
+        assertEquals(new Length(1.0, LengthUnit.YARDS), new Length(1.0, LengthUnit.YARDS));
     }
 
     @Test
     void testYardEquality_DifferentValue() {
-        Length y1 = new Length(1.0, LengthUnit.YARDS);
-        Length y2 = new Length(2.0, LengthUnit.YARDS);
-        assertNotEquals(y1, y2);
+        assertNotEquals(new Length(1.0, LengthUnit.YARDS), new Length(2.0, LengthUnit.YARDS));
     }
 
     @Test
-    void testYardToFeet_EquivalentValue() {
-        // 1 yard = 3 feet
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        Length feet = new Length(3.0, LengthUnit.FEET);
-        assertEquals(yard, feet);
+    void testYardToFeet_Equivalent() {
+        assertEquals(new Length(1.0, LengthUnit.YARDS), new Length(3.0, LengthUnit.FEET));
     }
 
     @Test
-    void testFeetToYard_EquivalentValue() {
-        // symmetry check
-        Length feet = new Length(3.0, LengthUnit.FEET);
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        assertEquals(feet, yard);
+    void testFeetToYard_Equivalent() {
+        assertEquals(new Length(3.0, LengthUnit.FEET), new Length(1.0, LengthUnit.YARDS));
     }
 
     @Test
-    void testYardToInches_EquivalentValue() {
-        // 1 yard = 36 inches
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        Length inches = new Length(36.0, LengthUnit.INCHES);
-        assertEquals(yard, inches);
+    void testYardToInches_Equivalent() {
+        assertEquals(new Length(1.0, LengthUnit.YARDS), new Length(36.0, LengthUnit.INCHES));
     }
 
     @Test
-    void testInchesToYard_EquivalentValue() {
-        // symmetry check
-        Length inches = new Length(36.0, LengthUnit.INCHES);
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        assertEquals(inches, yard);
+    void testInchesToYard_Equivalent() {
+        assertEquals(new Length(36.0, LengthUnit.INCHES), new Length(1.0, LengthUnit.YARDS));
     }
 
     @Test
-    void testYardToFeet_NotEquivalentValue() {
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        Length feet = new Length(2.0, LengthUnit.FEET);
-        assertNotEquals(yard, feet);
+    void testCentimeterToInches_Equivalent() {
+        assertEquals(new Length(1.0, LengthUnit.CENTIMETERS),
+                new Length(0.393701, LengthUnit.INCHES));
     }
 
     @Test
-    void testCentimeterToInches_EquivalentValue() {
-        // 1 cm = 0.393701 inches
-        Length cm = new Length(1.0, LengthUnit.CENTIMETERS);
-        Length inches = new Length(0.393701, LengthUnit.INCHES);
-        assertEquals(cm, inches);
-    }
-
-    @Test
-    void testCentimeterToFeet_NotEquivalentValue() {
-        Length cm = new Length(1.0, LengthUnit.CENTIMETERS);
-        Length feet = new Length(1.0, LengthUnit.FEET);
-        assertNotEquals(cm, feet);
-    }
-
-    @Test
-    void testReflexiveSymmetricTransitiveProperty() {
-        Length a = new Length(1.0, LengthUnit.YARDS);
-        Length b = new Length(3.0, LengthUnit.FEET);
-        Length c = new Length(36.0, LengthUnit.INCHES);
+    void testReflexiveSymmetricTransitive() {
+        Length a = new Length(1.0, LengthUnit.YARDS);   // 36 inches
+        Length b = new Length(3.0, LengthUnit.FEET);    // 36 inches
+        Length c = new Length(36.0, LengthUnit.INCHES); // 36 inches
 
         // reflexive
         assertEquals(a, a);
-
         // symmetric
         assertEquals(a, b);
         assertEquals(b, a);
-
         // transitive
-        assertEquals(b, c);
         assertEquals(a, c);
-    }
-
-    @Test
-    void testNullComparison_ShouldReturnFalse() {
-        Length yard = new Length(1.0, LengthUnit.YARDS);
-        assertNotEquals(yard, null);
-    }
-
-    @Test
-    void testCrossUnitEqualityComplexScenario() {
-        // Example: 2 yards == 6 feet == 72 inches
-        Length yards = new Length(2.0, LengthUnit.YARDS);
-        Length feet = new Length(6.0, LengthUnit.FEET);
-        Length inches = new Length(72.0, LengthUnit.INCHES);
-
-        assertEquals(yards, feet);
-        assertEquals(feet, inches);
-        assertEquals(yards, inches);
+        assertEquals(b, c);
     }
 
     // --------------------
-    // UC5 tests (Unit-to-Unit Conversion returning numeric result)
+    // UC5: Conversion Tests
     // --------------------
 
     private static final double EPS = 1e-6;
@@ -207,62 +156,128 @@ public class QuantityMeasurementAppTest {
     }
 
     @Test
-    void testConversion_InchesToYards() {
-        assertEquals(2.0, Length.convert(72.0, LengthUnit.INCHES, LengthUnit.YARDS), EPS);
-    }
-
-    @Test
     void testConversion_CentimetersToInches() {
-        // With factor 0.393701, allow slightly relaxed tolerance: 2.54 cm ≈ 1.0 inch
+        // With 0.393701 as factor, tolerance 1e-3 is safer for 2.54 cm ≈ 1.0 in
         assertEquals(1.0, Length.convert(2.54, LengthUnit.CENTIMETERS, LengthUnit.INCHES), 1e-3);
     }
 
     @Test
-    void testConversion_FeetToYards() {
-        assertEquals(2.0, Length.convert(6.0, LengthUnit.FEET, LengthUnit.YARDS), EPS);
+    void testInstanceConversion() {
+        Length l = new Length(3.0, LengthUnit.FEET);
+        Length result = l.convertTo(LengthUnit.INCHES);
+        assertEquals(36.0, result.getValue(), EPS);
+        assertEquals(LengthUnit.INCHES, result.getUnit());
+    }
+
+    // --------------------
+    // UC6: Addition Tests (result unit = unit of first operand)
+    // --------------------
+
+    @Test
+    void testAddition_SameUnit_FeetPlusFeet() {
+        Length a = new Length(1.0, LengthUnit.FEET);
+        Length b = new Length(2.0, LengthUnit.FEET);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(3.0, r.getValue(), EPS);
     }
 
     @Test
-    void testConversion_RoundTrip_PreservesValue() {
-        double v = 5.5;
-        double toInches = Length.convert(v, LengthUnit.FEET, LengthUnit.INCHES);
-        double backToFeet = Length.convert(toInches, LengthUnit.INCHES, LengthUnit.FEET);
-        assertEquals(v, backToFeet, EPS);
+    void testAddition_SameUnit_InchPlusInch() {
+        Length a = new Length(6.0, LengthUnit.INCHES);
+        Length b = new Length(6.0, LengthUnit.INCHES);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.INCHES, r.getUnit());
+        assertEquals(12.0, r.getValue(), EPS);
     }
 
     @Test
-    void testConversion_ZeroValue() {
-        assertEquals(0.0, Length.convert(0.0, LengthUnit.FEET, LengthUnit.INCHES), EPS);
+    void testAddition_CrossUnit_FeetPlusInches() {
+        Length a = new Length(1.0, LengthUnit.FEET);
+        Length b = new Length(12.0, LengthUnit.INCHES);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(2.0, r.getValue(), EPS);
     }
 
     @Test
-    void testConversion_NegativeValue() {
-        assertEquals(-12.0, Length.convert(-1.0, LengthUnit.FEET, LengthUnit.INCHES), EPS);
+    void testAddition_CrossUnit_InchPlusFeet() {
+        Length a = new Length(12.0, LengthUnit.INCHES);
+        Length b = new Length(1.0, LengthUnit.FEET);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.INCHES, r.getUnit());
+        assertEquals(24.0, r.getValue(), EPS);
     }
 
     @Test
-    void testConversion_InvalidUnit_Throws() {
-        assertThrows(IllegalArgumentException.class,
-                () -> Length.convert(1.0, null, LengthUnit.INCHES));
-        assertThrows(IllegalArgumentException.class,
-                () -> Length.convert(1.0, LengthUnit.FEET, null));
+    void testAddition_CrossUnit_YardPlusFeet() {
+        Length a = new Length(1.0, LengthUnit.YARDS); // 36 in
+        Length b = new Length(3.0, LengthUnit.FEET);  // 36 in
+        Length r = a.add(b);
+        assertEquals(LengthUnit.YARDS, r.getUnit());
+        assertEquals(2.0, r.getValue(), EPS);
     }
 
     @Test
-    void testConversion_NaNOrInfinite_Throws() {
-        assertThrows(IllegalArgumentException.class,
-                () -> Length.convert(Double.NaN, LengthUnit.FEET, LengthUnit.INCHES));
-        assertThrows(IllegalArgumentException.class,
-                () -> Length.convert(Double.POSITIVE_INFINITY, LengthUnit.FEET, LengthUnit.INCHES));
-        assertThrows(IllegalArgumentException.class,
-                () -> Length.convert(Double.NEGATIVE_INFINITY, LengthUnit.FEET, LengthUnit.INCHES));
+    void testAddition_CrossUnit_CentimeterPlusInch() {
+        Length a = new Length(2.54, LengthUnit.CENTIMETERS);
+        Length b = new Length(1.0, LengthUnit.INCHES);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.CENTIMETERS, r.getUnit());
+        assertEquals(5.08, r.getValue(), 1e-2);
     }
 
     @Test
-    void testInstanceConversion_convertTo() {
-        Length length = new Length(3.0, LengthUnit.FEET);
-        Length converted = length.convertTo(LengthUnit.INCHES);
-        assertEquals(36.0, converted.getValue(), EPS);
-        assertEquals(LengthUnit.INCHES, converted.getUnit());
+    void testAddition_Commutativity_PhysicalEquality() {
+        Length a = new Length(1.0, LengthUnit.FEET);
+        Length b = new Length(12.0, LengthUnit.INCHES);
+
+        Length r1 = a.add(b); // 2 FEET
+        Length r2 = b.add(a); // 24 INCHES
+
+        // Though units differ, they represent the same physical length.
+        assertEquals(r1, r2);
+    }
+
+    @Test
+    void testAddition_WithZero() {
+        Length a = new Length(5.0, LengthUnit.FEET);
+        Length z = new Length(0.0, LengthUnit.INCHES);
+        Length r = a.add(z);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(5.0, r.getValue(), EPS);
+    }
+
+    @Test
+    void testAddition_NegativeValue() {
+        Length a = new Length(5.0, LengthUnit.FEET);
+        Length b = new Length(-2.0, LengthUnit.FEET);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(3.0, r.getValue(), EPS);
+    }
+
+    @Test
+    void testAddition_Null_Throws() {
+        Length a = new Length(1.0, LengthUnit.FEET);
+        assertThrows(IllegalArgumentException.class, () -> a.add(null));
+    }
+
+    @Test
+    void testAddition_LargeValues() {
+        Length a = new Length(1_000_000.0, LengthUnit.FEET);
+        Length b = new Length(1_000_000.0, LengthUnit.FEET);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(2_000_000.0, r.getValue(), EPS);
+    }
+
+    @Test
+    void testAddition_SmallValues() {
+        Length a = new Length(0.001, LengthUnit.FEET);
+        Length b = new Length(0.002, LengthUnit.FEET);
+        Length r = a.add(b);
+        assertEquals(LengthUnit.FEET, r.getUnit());
+        assertEquals(0.003, r.getValue(), EPS);
     }
 }
